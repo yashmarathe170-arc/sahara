@@ -1,0 +1,664 @@
+/* ─── Google Fonts ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* ─── CSS Custom Properties ────────────────────────────────── */
+:root {
+  --bg: #FAF9F6;
+  --bg-card: #FFFFFF;
+  --primary: #005E4E;
+  --primary-light: #E2ECE9;
+  --yellow: #FBBF24;
+  --danger: #B91C1C;
+  --danger-light: #FEE2E2;
+  --grey-card: #F2F1EC;
+  --text: #0B3930;
+  --muted: #5F6B73;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* ─── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Outfit', sans-serif;
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Font size modifier classes applied to body */
+body.font-small  { font-size: 14px; }
+body.font-medium { font-size: 16px; }
+body.font-large  { font-size: 18px; }
+body.font-xl     { font-size: 21px; }
+
+/* ─── App Container ────────────────────────────────────────── */
+.app-container {
+  max-width: 780px;
+  width: 100%;
+  min-height: 100vh;
+  padding-bottom: 100px;
+  position: relative;
+}
+
+/* ─── Page Content ─────────────────────────────────────────── */
+.page-content {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ─── Header ───────────────────────────────────────────────── */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-icons {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.icon-btn:hover {
+  background: var(--primary-light);
+}
+
+/* ─── Cards ────────────────────────────────────────────────── */
+.card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow);
+}
+
+.grey-card {
+  background: var(--grey-card);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+/* ─── Pill Buttons (dark green) ────────────────────────────── */
+.pill-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 40px;
+  min-height: 52px;
+  padding: 12px 24px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s;
+  text-align: left;
+}
+
+.pill-btn:hover {
+  background: #004D40;
+}
+
+.pill-btn-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ─── Gold Voice Button ────────────────────────────────────── */
+.voice-btn {
+  background: var(--yellow);
+  color: #1a1a1a;
+  border: none;
+  border-radius: 40px;
+  min-height: 52px;
+  padding: 12px 24px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.voice-btn:hover {
+  background: #F59E0B;
+  transform: scale(1.01);
+}
+
+/* ─── Bottom Navigation ────────────────────────────────────── */
+.bottom-nav {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #EFEFEF;
+  border-radius: 40px;
+  padding: 8px 12px;
+  display: flex;
+  gap: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+  max-width: calc(780px - 48px);
+  width: max-content;
+}
+
+.nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 18px;
+  border-radius: 30px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.nav-link.active {
+  background: var(--primary);
+  color: white;
+}
+
+.nav-link svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ─── Services Grid ────────────────────────────────────────── */
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.service-tile {
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 110px;
+  transition: transform 0.2s;
+  border: none;
+  text-align: left;
+}
+
+.service-tile:hover {
+  transform: translateY(-2px);
+}
+
+.tile-teal  { background: var(--primary); color: white; }
+.tile-yellow { background: var(--yellow); color: #1a1a1a; }
+.tile-grey   { background: var(--grey-card); color: var(--primary); }
+.tile-red    { background: #C2410C; color: white; }
+
+.tile-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ─── Status / "All is Well" Banner ───────────────────────── */
+.status-banner {
+  background: #EFF5F3;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-text {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ─── Forms ────────────────────────────────────────────────── */
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid #E0E0E0;
+  border-radius: var(--radius-sm);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  background: white;
+  box-sizing: border-box;
+  color: var(--text);
+  transition: border-color 0.2s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* ─── General Buttons ──────────────────────────────────────── */
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 14px 28px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 50px;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover { background: #004D40; }
+
+.btn-secondary {
+  background: white;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  border-radius: 40px;
+  padding: 14px 28px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 50px;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+.btn-secondary:hover { background: var(--primary-light); }
+
+.btn-danger {
+  background: #FEE2E2;
+  color: var(--danger);
+  border: none;
+  border-radius: 40px;
+  padding: 14px 28px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 50px;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+.btn-danger:hover { background: #FECACA; }
+
+.btn-red-solid {
+  background: #991B1B;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 14px 28px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 54px;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+.btn-red-solid:hover { background: #7F1D1D; }
+
+/* ─── Animated Fade-In ─────────────────────────────────────── */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Progress Bar ─────────────────────────────────────────── */
+.progress-track {
+  background: white;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: var(--primary);
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+/* ─── Gauge Meter ──────────────────────────────────────────── */
+.gauge-wrapper {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  margin: 16px 0;
+}
+
+.gauge-needle {
+  transform-origin: 100px 100px;
+  transition: transform 0.8s ease;
+}
+
+/* ─── Circular Timer ───────────────────────────────────────── */
+.timer-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto;
+}
+
+.timer-text {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timer-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+}
+
+.timer-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ─── Quiz Card ────────────────────────────────────────────── */
+.quiz-card {
+  background: #FEF3C7;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.quiz-option {
+  background: white;
+  border: none;
+  border-radius: 40px;
+  min-height: 50px;
+  padding: 12px 20px;
+  width: 100%;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  color: var(--text);
+  text-align: left;
+}
+
+.quiz-option:hover {
+  transform: scale(1.01);
+}
+
+.quiz-option.correct {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.quiz-option.incorrect {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+/* ─── Warning Banners ──────────────────────────────────────── */
+.warning-red {
+  background: #FEF2F2;
+  border-left: 5px solid #B91C1C;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 14px;
+}
+
+.warning-yellow {
+  background: #FFFBEB;
+  border-left: 5px solid #F59E0B;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 14px;
+}
+
+/* ─── Mic Button ───────────────────────────────────────────── */
+.mic-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #C2410C;
+  border: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(194, 65, 12, 0.3);
+  margin: 0 auto;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.mic-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(194, 65, 12, 0.45);
+}
+
+.mic-btn.recording {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%  { box-shadow: 0 0 0 0 rgba(194, 65, 12, 0.5); }
+  70% { box-shadow: 0 0 0 14px rgba(194, 65, 12, 0); }
+  100%{ box-shadow: 0 0 0 0 rgba(194, 65, 12, 0); }
+}
+
+/* ─── Loading Spinner ──────────────────────────────────────── */
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--primary-light);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Separator ────────────────────────────────────────────── */
+.separator {
+  height: 1px;
+  background: #E5E7EB;
+  width: 100%;
+}
+
+/* ─── Toggle Switch ────────────────────────────────────────── */
+.toggle-switch {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #CBD5E1;
+  border-radius: 28px;
+  transition: background 0.2s;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: var(--primary);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(24px);
+}
+
+/* ─── Badge ────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-safe    { background: #DCFCE7; color: #166534; }
+.badge-warning { background: #FEF3C7; color: #92400E; }
+.badge-danger  { background: #FEE2E2; color: #991B1B; }
+.badge-info    { background: var(--primary-light); color: var(--primary); }
+
+/* ─── Utility ──────────────────────────────────────────────── */
+.text-muted  { color: var(--muted); }
+.text-primary { color: var(--primary); }
+.text-danger { color: var(--danger); }
+.fw-700 { font-weight: 700; }
+.fw-800 { font-weight: 800; }
+.fs-sm  { font-size: 0.85rem; }
+.fs-lg  { font-size: 1.15rem; }
+.mt-8   { margin-top: 8px; }
+.mb-8   { margin-bottom: 8px; }
+
+/* ─── Recent Check Item ────────────────────────────────────── */
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #F3F4F6;
+  cursor: pointer;
+}
+
+.check-item:last-child { border-bottom: none; }
+
+.check-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.check-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.check-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.check-time {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
